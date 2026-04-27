@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz do Amor ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+/* ❤️ ROMANTIC DARK RED THEME */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#2a0a0a,#5c1a1a,#7a2b2b,#3a1010);
+    background-size:400% 400%;
+    animation:bg 12s infinite alternate;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    100%{background-position:100% 50%}
+}
+
+.container{
+    background:rgba(35,10,10,0.72);
+    backdrop-filter: blur(14px);
+    width:90%;
+    max-width:650px;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    color:#ffecec;
+    box-shadow:0 0 25px rgba(255,80,80,0.15);
+    border:1px solid rgba(255,120,120,0.12);
+}
+
+h1{
+    color:#ff9b9b;
+}
+
+p{
+    min-height:90px;
+    font-size:18px;
+    color:#f3d6d6;
+}
+
+input{
+    width:85%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin:10px 0;
+    background:rgba(255,255,255,0.10);
+    color:white;
+    outline:none;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#6b0f0f,#b52a2a,#ff3b3b);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.option{
+    display:block;
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    background:rgba(255,255,255,0.08);
+    border-radius:12px;
+    cursor:pointer;
+    color:#ffeaea;
+    border:1px solid rgba(255,120,120,0.12);
+    transition:0.3s;
+}
+
+.option:hover{
+    background:rgba(255,80,80,0.15);
+    transform:scale(1.02);
+}
+
+.hidden{display:none;}
+
+#progressBar{
+    width:100%;
+    height:10px;
+    background:rgba(255,255,255,0.12);
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+#progress{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff4b4b,#8b1e1e);
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <h1>Olá meu amor ❤️</h1>
+    <p>Fiz este quiz especial só para ti ❤️</p>
+
+    <input type="password" id="password" placeholder="Introduz a palavra-passe ❤️">
+    <br>
+    <button onclick="checkPassword()">Começar ❤️</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quizPage" class="hidden">
+
+<div id="progressBar">
+    <div id="progress"></div>
+</div>
+
+<h1>Quiz do Amor ❤️</h1>
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+<!-- CUSTOM ANSWER -->
+<div id="customBox" class="hidden">
+    <input type="text" id="customAnswer" placeholder="Escreve a tua resposta ❤️">
+    <br>
+    <button onclick="submitCustom()">Seguinte ❤️</button>
+</div>
+
+</div>
+
+<!-- END -->
+<div id="endPage" class="hidden">
+    <h1>❤️ Eu amo-te ❤️</h1>
+    <p></p>
+</div>
+
+</div>
+
+<script>
+
+const password = "Anna1600";
+
+/* 20 QUESTIONS */
+const questions = [
+{q:"Qual é o teu passatempo favorito?",options:["Ler","Dançar","Cozinhar","custom"]},
+{q:"Qual é a tua comida favorita?",options:["Pizza","Hambúrguer","Massa","custom"]},
+{q:"Qual é a tua cor favorita?",options:["Rosa","Preto","Azul","custom"]},
+{q:"Qual é o teu animal favorito?",options:["Gato","Cão","Coelho","custom"]},
+{q:"Qual é a tua estação favorita?",options:["Verão","Inverno","Chuva","custom"]},
+{q:"Qual é a tua bebida favorita?",options:["Café","Sumo","Batido","custom"]},
+{q:"Qual é o teu tipo de filme favorito?",options:["Romântico","Ação","Comédia","custom"]},
+{q:"O que gostarias de fazer num encontro perfeito?",options:["Jantar","Passeio de mãos dadas","Filmes","custom"]},
+{q:"Como mostras amor?",options:["Abraços","Mensagens fofas","Tempo juntos","custom"]},
+{q:"Passeio ideal contigo?",options:["Dar as mãos","Conversar","Silêncio confortável","custom"]},
+
+{q:"O que te faz feliz?",options:["Abraços","Surpresas","Mensagens","custom"]},
+{q:"O que valorizas?",options:["Amor","Confiança","Respeito","custom"]},
+{q:"Como relaxas?",options:["Música","Dormir","Filmes","custom"]},
+{q:"O que é amor para ti?",options:["Cuidado","Confiança","Tudo","custom"]},
+{q:"Dia perfeito?",options:["Passear","Ficar juntos","Viajar","custom"]},
+
+{q:"Destino de sonho?",options:["Paris","Roma","Maldivas","custom"]},
+{q:"Cidade romântica?",options:["Paris","Veneza","Barcelona","custom"]},
+{q:"Viagem comigo?",options:["Praia","Montanhas","Cidade","custom"]},
+{q:"Momento perfeito?",options:["Abraço","Beijo","Rir","custom"]},
+{q:"O que somos?",options:["Amor","Melhores amigos","Tudo","custom"]}
+];
+
+let current = 0;
+let answers = [];
+
+/* LOGIN */
+function checkPassword(){
+    let pass = document.getElementById("password").value;
+
+    if(pass === password){
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("quizPage").classList.remove("hidden");
+        loadQuestion();
+    }else{
+        alert("Palavra-passe errada!");
+    }
+}
+
+/* LOAD QUESTION */
+function loadQuestion(){
+    document.getElementById("customBox").classList.add("hidden");
+
+    let q = questions[current];
+    document.getElementById("question").innerText = (current+1)+"/20 - " + q.q;
+
+    let html = "";
+    q.options.forEach(opt=>{
+        html += `<div class="option" onclick="selectOption('${opt}')">${opt === "custom" ? "Escreve a tua resposta ❤️" : opt}</div>`;
+    });
+
+    document.getElementById("options").innerHTML = html;
+
+    let percent = ((current+1)/questions.length)*100;
+    document.getElementById("progress").style.width = percent + "%";
+}
+
+/* CUSTOM ANSWER FIX */
+function selectOption(ans){
+    if(ans === "custom"){
+        let box = document.getElementById("customBox");
+        let input = document.getElementById("customAnswer");
+
+        box.classList.remove("hidden");
+        input.value = "";          // clear old text ❤️
+        setTimeout(()=>input.focus(),100);
+
+    }else{
+        saveAnswer(ans);
+    }
+}
+
+function submitCustom(){
+    let val = document.getElementById("customAnswer").value;
+
+    if(val.trim() === ""){
+        alert("Escreve algo ❤️");
+        return;
+    }
+
+    saveAnswer(val);
+}
+
+/* SAVE ANSWER */
+function saveAnswer(ans){
+    answers.push(ans);
+    current++;
+
+    if(current < questions.length){
+        loadQuestion();
+    }else{
+        sendEmail();   // ❤️ SEND EMAIL HERE
+        showResult();
+    }
+}
+
+/* SHOW RESULT */
+function showResult(){
+    document.getElementById("quizPage").classList.add("hidden");
+    document.getElementById("endPage").classList.remove("hidden");
+
+    document.querySelector("#endPage p").innerHTML =
+    "Obrigado por jogar ❤️<br>As tuas respostas foram enviadas com amor ❤️";
+}
+
+/* EMAIL SEND */
+function sendEmail(){
+    fetch("https://formsubmit.co/ajax/rasailiaayu197@gmail.com", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            message: answers.join(" | ")
+        })
+    })
+    .then(() => console.log("Email enviado ❤️"))
+    .catch(err => console.log(err));
+}
+
+</script>
+
+</body>
+</html>
